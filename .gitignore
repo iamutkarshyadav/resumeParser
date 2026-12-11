@@ -1,0 +1,13 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Environment secrets & local output
+.env
+/output/
+
+# Optional native libraries and OCR models
+*.dll
+*.so
+*.dylib
+/models/*.rten

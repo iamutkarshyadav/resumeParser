@@ -1,0 +1,47 @@
+[package]
+name = "resume-parser"
+version = "0.1.0"
+edition = "2024"
+description = "Production-grade, layout-aware, lossless Resume Parser in Rust supporting PDF, scanned images, and DOCX."
+license = "MIT"
+
+[dependencies]
+# Core, CLI, Async & Errors
+clap = { version = "4.6", features = ["derive", "env"] }
+tokio = { version = "1.50", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+anyhow = "1.0"
+dotenvy = "0.15"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+chrono = { version = "0.4", features = ["serde"] }
+base64 = "0.22"
+regex = "1.11"
+uuid = { version = "1.16", features = ["v4"] }
+
+# Web API Server
+axum = { version = "0.8", features = ["multipart"] }
+tower-http = { version = "0.6", features = ["cors", "limit", "trace"] }
+
+# PDF Parsing (Primary: PDFium dynamic bindings, Fallback/Fixtures: lopdf pure Rust)
+pdfium-render = "0.9"
+lopdf = "0.48"
+
+# DOCX OOXML Parsing
+zip = { version = "2.4", default-features = false, features = ["deflate"] }
+quick-xml = "0.37"
+
+# Image Processing & Pure-Rust Neural OCR
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "tiff"] }
+ocrs = { version = "0.14", default-features = false, features = ["rten"] }
+rten = { version = "0.28", default-features = false, features = ["rten_format"] }
+
+# Optional LLM / Vision-LLM Refinement Client (uses native OS TLS on Windows/macOS, no CMake/NASM needed)
+reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls", "charset", "http2"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+tempfile = "3.19"
